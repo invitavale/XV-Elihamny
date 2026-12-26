@@ -269,7 +269,7 @@ html { background-color: #FFF9F2; }
     width: 100%;
     height: 100vh;
     height: 100svh; /* soporta barras de navegador móviles */
-    background-image: url('foto0.jpg');
+    background-image: url('foto0.jpg?v=2');
     background-size: cover;
     background-position: center 25%;
     background-repeat: no-repeat;
@@ -2107,4 +2107,4 @@ html.intro-done .hero-text > .scroll-indicator { animation: hero-entra 1.6s ease
 .event-details .event-punctuality { font-family: 'Playfair Display', serif !important; font-style: normal !important; font-size: 1.35rem !important; color: #A95F73 !important; opacity: 1 !important; }
 
 /* Fotos de cuerpo entero: encuadre más abajo para que se vea el vestido */
-.gallery-section .carousel-item .framed-photo:not([src="foto4.jpg"]) { object-position: center 85%; }
+.gallery-section .carousel-item .framed-photo:not([src^="foto4.jpg"]) { object-position: center 85%; }
