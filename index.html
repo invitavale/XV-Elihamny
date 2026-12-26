@@ -1,237 +1,462 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="intro-lock">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yajaira & David - Invitación de Boda</title>
-    <meta name="description" content="Te invitamos a celebrar nuestra boda el 20 de marzo de 2027.">
-    <meta name="theme-color" content="#F6EFE0">
-
-    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
+    <title>Elihamny - Mis XV Años</title>
+    <meta name="description" content="Te invito a celebrar mis XV años. Domingo 21 de febrero de 2027, 7:00 PM · Salón Privilege 💖">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://invitavale.com/Boda-Yajaira-David/">
-    <meta property="og:title" content="Yajaira & David · ¡Nos casamos!">
-    <meta property="og:description" content="20 de marzo de 2027 · Te invitamos a celebrar nuestra boda 💍">
-    <meta property="og:image" content="https://invitavale.com/Boda-Yajaira-David/og-portada.jpg?v=14">
-    <meta property="og:image:secure_url" content="https://invitavale.com/Boda-Yajaira-David/og-portada.jpg?v=14">
+    <meta property="og:site_name" content="Invitavale">
+    <meta property="og:locale" content="es_DO">
+    <meta property="og:url" content="https://invitavale.com/XV-Elihamny/">
+    <meta property="og:title" content="Mis XV Años · Elihamny">
+    <meta property="og:description" content="Te invito a celebrar mis XV años. Domingo 21 de febrero de 2027, 7:00 PM · Salón Privilege 💖">
+    <meta property="og:image" content="https://invitavale.com/XV-Elihamny/vista-previa.jpg">
+    <meta property="og:image:secure_url" content="https://invitavale.com/XV-Elihamny/vista-previa.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:locale" content="es_DO">
-    <meta property="og:image:alt" content="Sobre crema con lazo y sello dorado Y&amp;D, Yajaira &amp; David, 20 de marzo de 2027">
+    <meta property="og:image:alt" content="Elihamny con su vestido de XV años">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://invitavale.com/Boda-Yajaira-David/og-portada.jpg?v=14">
+    <meta name="twitter:image" content="https://invitavale.com/XV-Elihamny/vista-previa.jpg">
+    <link rel="preload" as="image" href="foto0.jpg">
+    <link rel="preload" as="image" href="mariposa.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="img/sb-tapa.webp?v=2">
-    <link rel="preload" as="image" href="img/portada-zc.jpg?v=1">
-    <link rel="stylesheet" href="boda.css?v=11">
-    <link rel="stylesheet" href="regalo-modal.css?v=10">
-    <link rel="stylesheet" href="efectos.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CCSB.css?v=29">
+    <link rel="stylesheet" href="puerta-intro.css?v=3">
+    <link rel="preload" as="image" href="puerta.jpg?v=2">
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+    <style>
+        /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
+        .carousel-track-container {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            width: 100%;
+            overflow: visible;
+        }
+        .carousel-item {
+            flex: 0 0 33.333%; /* 3 imágenes por fila en PC */
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0; /* usamos gap del track para separación */
+        }
+        .carousel-item img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 0;
+            box-shadow: 0 10px 24px rgba(169,95,115,0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Marco tipo polaroid ajustado al tamaño real de cada foto:
+           delgado en los tres lados y un poco más grueso en la base. */
+        .framed-photo {
+            width: auto !important;
+            height: auto !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            box-sizing: border-box !important;
+            margin: 0 auto;
+            object-fit: contain !important;
+            background: #A95F73 !important;
+            border: 6px solid #A95F73 !important;
+            border-bottom-width: 20px !important;
+        }
+
+        @media (min-width: 769px) {
+            .carousel-item.is-center .framed-photo {
+                transform: scale(1.12) rotate(-0.2deg);
+                box-shadow: 0 34px 68px rgba(201,168,93,0.45);
+            }
+        }
+        
+        /* Mobile: una imagen centrada */
+        @media (max-width: 768px) {
+            .carousel-item {
+                flex: 0 0 100% !important; /* 1 imagen por vista en móvil */
+                padding: 0 6px !important;
+                height: 380px !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+            .carousel-item img {
+                width: auto !important;
+                height: auto !important;
+                max-width: 100% !important;
+                max-height: 380px !important;
+                object-fit: contain !important;
+                transform: none !important;
+            }
+            .framed-photo {
+                border-width: 4px !important;
+                border-bottom-width: 14px !important;
+            }
+            
+            .carousel-track-container {
+                height: auto !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .carousel-item img {
+                width: auto !important;
+                height: auto !important;
+                max-width: 100% !important;
+                max-height: 320px !important;
+                object-fit: contain !important;
+                border-radius: 0;
+                transform: none !important;
+            }
+            .framed-photo {
+                border-width: 3px !important;
+                border-bottom-width: 10px !important;
+            }
+            
+            .carousel-item {
+                flex: 0 0 100% !important;
+                padding: 0 8px !important;
+                height: 320px !important;
+            }
+            
+            .carousel-track-container {
+                height: auto !important;
+            }
+        }
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 2;
+            padding: 0 10px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* Ajuste temporal: mantener altura visible sin tocar el attachment */
+        @media (min-width: 1025px) {
+            .hero-section {
+                background-image: url('foto0.jpg') !important;
+            }
+        }
+
+    </style>
 </head>
-<body class="intro-activa" data-iv-evento="boda-yajaira-david" data-iv-fecha="2027-03-20T18:30:00-04:00">
-
-    <!-- ===== ENTRADA: sobre crema con lazo y sello Y&D. Al tocar se abre y entra la invitación ===== -->
-    <div id="introCover" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
-        <div class="sb" id="sobre">
-            <div class="sb-interior"><img src="img/sb-interior.webp?v=6" alt=""></div>
-            <div class="sb-frente"><img src="img/sb-frente.webp?v=4" alt=""></div>
-            <div class="sb-tapa"><div><img src="img/sb-tapa.webp?v=2" alt="Sobre crema con una puerta colonial, farol, flores blancas y calas"></div><div class="sb-tapa-rev"><img src="img/sb-tapa-rev.webp?v=5" alt=""></div></div>
-            <div class="sb-cinta"><img src="img/sb-cinta.webp?v=1" alt=""></div>
-            <div class="pc-sello"><img src="img/sb-sello.webp?v=1" alt="Sello dorado Y&amp;D"></div>
+<body class="sobre-activo" data-iv-fecha="2027-02-21T19:00:00-04:00">
+    <div class="main-center">
+    <!-- Entrada: puertas del palacio. Se toca la corona y se abren (puerta-intro.js) -->
+    <div id="sobreIntro" role="button" tabindex="0" aria-label="Toca para abrir la invitación de Elihamny">
+        <div class="pt-escena" aria-hidden="true">
+            <div class="pt-hoja pt-izq"><canvas id="ptIzq"></canvas></div>
+            <div class="pt-hoja pt-der"><canvas id="ptDer"></canvas></div>
+            <canvas id="ptGL"></canvas>
         </div>
-        <p class="sb-toca"><span data-iv-solo="personal" hidden><span data-iv="nombre"></span></span>Toca para abrir<br>la invitación</p>
+        <div class="pt-fuga" aria-hidden="true"></div>
+        <div class="pt-halo" aria-hidden="true"></div>
+        <div class="pt-placa" aria-hidden="true">
+            <span class="pt-nombre" id="ptNombre">Elihamny</span>
+            <span class="pt-toca">Toca la corona para entrar</span>
+        </div>
     </div>
+    <div id="svVelo" aria-hidden="true"></div>
+    <canvas id="svDestellos" aria-hidden="true"></canvas>
 
-    <!-- ===== PORTADA: se queda fija y la invitación sube por encima ===== -->
-    <header class="hero" id="portada">
-        <div class="hero-img" role="img" aria-label="Acuarela de la Zona Colonial de Santo Domingo con palmeras, buganvilias y la bandera dominicana"></div>
-        <div class="hero-txt">
-            <p class="h-k" style="--i:0">¡Nos casamos!</p>
-            <p class="h-n" style="--i:1">Yajaira</p>
-            <p class="h-amp" style="--i:2">&amp;</p>
-            <p class="h-n" style="--i:3">David</p>
-            <div class="h-l" style="--i:4"><i></i>✦<i></i></div>
-            <p class="h-f" style="--i:5">20 de marzo de 2027</p>
-            <p class="h-inv" data-iv-solo="personal" hidden style="--i:6"><b data-iv="nombre"></b>hemos reservado <span data-iv="pases"></span> en su honor</p>
+        <!-- Música de fondo -->
+        <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+
+        <!-- Reproductor de música -->
+        <div id="musicPlayer" class="music-player" style="display: none;">
+            <button id="musicToggle" class="music-button modern-icon" title="Reproducir/Pausar música">
+                <svg id="volumeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#A95F73" stroke="#fff" stroke-width="1"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.08" stroke="#A95F73" stroke-width="2"></path>
+                    <circle cx="6.5" cy="12" r="1" fill="#D98FA3"/>
+                </svg>
+            </button>
         </div>
-        <a class="h-cta" href="#confirmar">Confirmar asistencia<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 9l7 7 7-7"/></svg></a>
-    </header>
 
-    <button class="music-button" id="musicBtn" type="button" aria-label="Pausar o reanudar la música">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="m-ondas" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
-    </button>
-    <audio id="musica" src="musica-fondo.mp3?v=2" preload="auto" loop></audio>
+        <!-- Hero Section -->
+        <div class="hero-section" data-butterflies="2">
+            <img class="hero-bg" src="foto0.jpg" alt="Portada XV años de Elihamny">
+            <div class="hero-overlay"></div>
+            <div class="top-garland">
+                <img src="separador-flores.png" alt="">
+            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="date date-hidden" aria-hidden="true">21.02.2027</div>
+                    <p class="hero-kicker">Mis XV Años</p>
+                    <h1 class="names">Elihamny</h1>
+                    <p class="hero-frase">Quince primaveras han florecido en mi vida,<br>y hoy quiero celebrarlas contigo.</p>
+                    <div class="scroll-indicator">
+                        <div class="scroll-mouse">
+                            <div class="scroll-wheel"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    <main class="content">
-        <!-- CUENTA REGRESIVA -->
-        <section class="cuenta-banda" aria-label="Cuenta regresiva">
-            <p class="k">Faltan</p>
-            <div class="cuenta">
-                <div><span id="days">0</span><small>días</small></div><b>:</b>
-                <div><span id="hours">00</span><small>horas</small></div><b>:</b>
-                <div><span id="minutes">00</span><small>minutos</small></div><b>:</b>
-                <div><span id="seconds">00</span><small>segundos</small></div>
+        <!-- Content -->
+        <div class="content">
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <!-- Countdown -->
+        <section class="countdown-section" data-butterflies="1">
+            <h2 class="section-title">Faltan</h2>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">DÍAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">HORAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">MINUTOS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">SEGUNDOS</div>
+                </div>
             </div>
         </section>
 
-        <div class="sec">
-            <!-- INVITACIÓN -->
-            <section class="papel rv">
-                <p class="frase">“El amor nos ha llevado a este momento mágico. Los invitamos a ser testigos de nuestra promesa de amor.”</p>
-                <p class="mini">Con la bendición de Dios y de nuestros padres</p>
-                <p class="nombres">Yajaira<span>&amp;</span>David</p>
-                <p class="frase">Tenemos el honor de invitarte a nuestra boda</p>
-            </section>
-
-            <!-- FECHA -->
-            <section class="papel rv papel-fecha">
-                <p class="frase">“Dos historias que se encontraron para escribir una sola.”</p>
-                <p class="f-mes">Marzo</p>
-                <div class="f-linea" aria-label="Sábado 20 de marzo de 2027"><span>Sábado</span><b>20</b><span>2027</span></div>
-                <p class="tit-script">El gran día</p>
-                <div class="calendario" id="calendario" aria-hidden="true"></div>
-            </section>
-
-            <!-- CEREMONIA (terraza) -->
-            <section class="papel rv">
-                <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="23" r="8"/><circle cx="25" cy="23" r="8"/><path d="M12 11l3-4 3 4"/></svg></div>
-                <p class="tit">Ceremonia</p>
-                <p class="tit-script">En la terraza</p>
-                <img class="foto" src="img/terraza.webp?v=1" alt="Acuarela de la terraza del Hyatt Centric con piscina, sombrillas y vista a la ciudad" loading="lazy">
-                <div class="mapa"><iframe src="https://maps.google.com/maps?q=Hyatt%20Centric%20Santo%20Domingo%2C%20Piantini&amp;t=m&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Mapa de la ceremonia en la terraza del Hyatt Centric" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-                <p class="hora">6:30 p.m.</p>
-                <p class="lugar">Terraza del Hyatt Centric</p>
-                <p class="dir">Piantini, Santo Domingo · en el mismo hotel de la recepción</p>
-                <a class="btn" href="https://maps.app.goo.gl/8ySvzNhiZj94DKgK8" target="_blank" rel="noopener">Cómo llegar</a>
-            </section>
-
-            <!-- RECEPCIÓN + MAPA -->
-            <section class="papel rv">
-                <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-                <p class="tit">Recepción</p>
-                <img class="foto" src="img/hyatt-acuarela.webp?v=1" alt="Acuarela del hotel Hyatt Centric, Santo Domingo, al atardecer" loading="lazy">
-                <div class="mapa"><iframe src="https://maps.google.com/maps?q=Hyatt%20Centric%20Santo%20Domingo%2C%20Piantini&amp;t=m&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Mapa del Hyatt Centric Santo Domingo: se puede mover y acercar" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-                <p class="hora">7:30 p.m.</p>
-                <p class="lugar">Hyatt Centric Santo Domingo</p>
-                <p class="dir">Piantini, Santo Domingo</p>
-                <a class="btn" href="https://maps.app.goo.gl/8ySvzNhiZj94DKgK8" target="_blank" rel="noopener">Cómo llegar</a>
-            </section>
-
-            <!-- ITINERARIO -->
-            <section class="papel rv">
-                <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M20 12v8l5 4"/></svg></div>
-                <p class="tit">Itinerario</p>
-                <ol class="timeline">
-                    <li class="t-ico-izq"><span class="t-ico"><svg viewBox="0 0 40 40"><path d="M20 3v6M17 6h6M11 19l9-9 9 9M13 17v18h14V17M6 35h28M18 35v-7a2 2 0 0 1 4 0v7"/><path d="M6 35V24l5-4M34 35V24l-5-4"/></svg></span><span class="t-dot"></span><span class="t-txt"><small>6:30 p.m.</small>Ceremonia</span></li>
-                    <li class="t-ico-der"><span class="t-txt"><small>7:30 p.m.</small>Recepción</span><span class="t-dot"></span><span class="t-ico"><svg viewBox="0 0 40 40"><path d="M6 15h28L20 6z"/><path d="M8 15v17M14 15v17M26 15v17M32 15v17M5 33h30M4 36h32"/></svg></span></li>
-                    <li class="t-ico-izq"><span class="t-ico"><svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="10"/><circle cx="20" cy="21" r="6.5"/><path d="M5 8v6a2 2 0 0 0 4 0V8M7 14v18M33 8c-3 2-3 9 0 11v13"/></svg></span><span class="t-dot"></span><span class="t-txt"><small>8:30 p.m.</small>Cena</span></li>
-                    <li class="t-ico-der"><span class="t-txt"><small>9:30 p.m.</small>Brindis</span><span class="t-dot"></span><span class="t-ico"><svg viewBox="0 0 40 40"><path d="M9 6h8l-1 11a3 3 0 0 1-6 0zM13 20v12M9 33h8"/><path d="M23 6h8l-1 11a3 3 0 0 1-6 0zM27 20v12M23 33h8"/><path d="M19 4l1-2M21 7l2-1M17 3l-1-2"/></svg></span></li>
-                    <li class="t-ico-izq"><span class="t-ico"><svg viewBox="0 0 40 40"><circle cx="14" cy="10" r="4"/><circle cx="26" cy="10" r="4"/><circle cx="20" cy="7" r="4"/><circle cx="20" cy="14" r="3"/><path d="M14 14l5 10M26 14l-5 10M20 17v8M16 24h8l-2 12h-4z"/></svg></span><span class="t-dot"></span><span class="t-txt"><small>10:00 p.m.</small>Ramo</span></li>
-                    <li class="t-ico-der"><span class="t-txt"><small>10:30 p.m.</small>Baile</span><span class="t-dot"></span><span class="t-ico"><svg viewBox="0 0 40 40"><path d="M15 29V9l16-4v20"/><circle cx="11" cy="29" r="4"/><circle cx="27" cy="25" r="4"/><path d="M15 14l16-4"/></svg></span></li>
-                </ol>
-            </section>
-
-            <!-- VESTIMENTA (sin tarjeta, sobre el fondo) -->
-            <section class="vest rv">
-                <p class="tit">Código de vestimenta</p>
-                <p class="tit-script">Formal</p>
-                <p class="dir">Sugerencias para vestir</p>
-                <p class="v-script">Hombres</p>
-                <img class="vest-img" src="img/vest-hombres.webp?v=1" alt="Sugerencias para hombres: trajes azul marino, negro, beige, verde, marrón y gris con camisa blanca" loading="lazy">
-                <p class="v-txt">Traje formal · corbata o corbatín</p>
-                <p class="v-script">Mujeres</p>
-                <img class="vest-img" src="img/vest-mujeres.webp?v=1" alt="Sugerencias para mujeres: vestidos largos o de cóctel en azul marino, rosa viejo, verde, vino, azul cielo y estampado floral" loading="lazy">
-                <p class="v-txt">Vestido largo o de cóctel</p>
-                <div class="novia">
-                    <p class="tit">Color exclusivo de la novia</p>
-                    <p class="v-txt">El blanco y sus tonos parecidos están reservados para ella</p>
-                    <ul class="tonos"><li><i style="background:#FFFFFF"></i>Blanco</li><li><i style="background:#FBF6E9"></i>Marfil</li><li><i style="background:#F3E8CF"></i>Crema</li><li><i style="background:#ECE7DE"></i>Perla</li><li><i style="background:#EED9B8"></i>Champán</li><li><i style="background:#E8DAC3"></i>Beige claro</li></ul>
-                </div>
-            </section>
-
-            <!-- ALOJAMIENTO -->
-            <section class="papel rv">
-                <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 34V8h22v26M5 34h30M15 13h3M22 13h3M15 19h3M22 19h3M15 25h3M22 25h3M18 34v-4h4v4"/></svg></div>
-                <p class="tit">Opciones de alojamiento</p>
-                <p class="tit-script">Hyatt Centric</p>
-                <img class="foto" src="img/hyatt-noche.webp?v=1" alt="Acuarela del Hyatt Centric de noche con la terraza y la piscina iluminadas" loading="lazy">
-                <p>Hospédate en el mismo hotel de la boda y no tendrás que moverte: la ceremonia y la recepción son allí.</p>
-                <p class="dir" style="margin-top:.4rem">Piantini, Santo Domingo</p>
-                <a class="btn" href="https://www.hyatt.com/hyatt-centric/es-ES/sdqct-hyatt-centric-santo-domingo" target="_blank" rel="noopener">Ver el hotel</a>
-            </section>
-
-            <!-- REGALOS -->
-            <section class="papel rv">
-                <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="10" width="30" height="21" rx="2"/><path d="M5 12l15 11 15-11"/></svg></div>
-                <p class="tit">Regalos</p>
-                <p class="tit-script">Lluvia de sobres</p>
-                <p>Nuestro mejor regalo será su compañía, pero si desean tener un detalle con nosotros, la lluvia de sobres será bienvenida.</p>
-            </section>
-
-            <!-- ÁLBUM -->
-            <section class="papel rv">
-                <div class="ico"><svg  viewBox="0 0 40 40" aria-hidden="true"><path d="M5 13h7l3-4h10l3 4h7v19H5z"/><circle cx="20" cy="22" r="6.5"/><circle cx="20" cy="22" r="3"/></svg></div>
-                <p class="tit">Comparte tus fotos</p>
-                <p class="tit-script" style="font-size:2rem">Queremos ver la boda a través de tus ojos</p>
-                <p>Escanea el código o toca el botón para subir tus fotos y videos a nuestro álbum compartido.</p>
-                <img src="img/qr-album.png" alt="Código QR del álbum compartido de fotos" width="200" height="200" style="margin:1rem auto 0;width:180px" loading="lazy">
-                <a class="btn" href="https://photos.app.goo.gl/WuFkmSdL5UqXpTnM9" target="_blank" rel="noopener">Abrir álbum compartido</a>
-            </section>
-
-            <!-- PREGUNTAS FRECUENTES -->
-            <section class="papel rv">
-                <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M20 18v9M20 13v.5"/></svg></div>
-                <p class="tit-script">Preguntas frecuentes</p>
-                <div class="faq">
-                    <details><summary>¿Habrá transporte para los invitados?</summary><p>No habrá transporte. Si te hospedas en el Hyatt Centric, ya estarás en el lugar del evento: la ceremonia y la recepción son en el mismo hotel.</p></details>
-                    <details><summary>¿Habrá parking disponible?</summary><p>Sí, habrá parqueo disponible en el hotel.</p></details>
-                </div>
-            </section>
-
-            <!-- CONFIRMAR ASISTENCIA -->
-            <section class="papel rv" id="confirmar">
-                <p class="tit">Confirmar asistencia</p>
-                <p class="tit-script">¿Nos acompañas?</p>
-                <p class="dir">Agradecemos que confirmes lo antes posible</p>
-                <form class="rsvp" id="rsvpForm" novalidate>
-                    <label class="campo"><span>Nombre *</span><input type="text" id="rNombre" maxlength="120" autocomplete="name" required></label>
-                    <label class="campo"><span>Email (opcional)</span><input type="email" id="rEmail" maxlength="120" autocomplete="email"></label>
-                    <fieldset class="campo"><legend>¿Asistirás? *</legend>
-                        <div class="opciones">
-                            <label class="op"><input type="radio" name="asiste" value="si" checked> Sí, allí estaré</label>
-                            <label class="op"><input type="radio" name="asiste" value="no"> No puedo ir</label>
-                        </div>
-                    </fieldset>
-                    <div id="rSi">
-                        <div class="campo"><span>Número de adultos (incluyéndote)</span>
-                            <div class="paso"><button type="button" data-c="ad" data-d="-1" aria-label="Menos adultos">−</button><output id="rAd">1</output><button type="button" data-c="ad" data-d="1" aria-label="Más adultos">+</button></div></div>
-                        <div class="campo" style="margin-top:1rem"><span>Número de niños</span>
-                            <div class="paso"><button type="button" data-c="ni" data-d="-1" aria-label="Menos niños">−</button><output id="rNi">0</output><button type="button" data-c="ni" data-d="1" aria-label="Más niños">+</button></div></div>
-                        <p class="dir" id="rMax" style="margin-top:.4rem"></p>
-                        <div class="campo" style="margin-top:1rem"><span>Alergias e intolerancias</span><small>Indica las restricciones alimentarias de cada asistente:</small>
-                            <div id="rPersonas"></div></div>
+        <!-- Fecha y Lugar -->
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <section class="events-section" data-butterflies="2">
+            <div class="events-container events-container-single">
+                <!-- Fiesta de XV -->
+                <div class="event-card">
+                    <div class="event-icon modern-icon tiara-icon">
+                        <img src="icono-corona.png" alt="Corona dorada" class="icon-img">
                     </div>
-                    <label class="campo"><span>Mensaje para los novios (opcional)</span><textarea id="rMsg" maxlength="300"></textarea></label>
-                    <p class="r-error" id="rError" role="alert"></p>
-                    <button class="btn lleno r-enviar" type="submit" id="rEnviar">Enviar confirmación</button>
-                </form>
-                <div class="r-ok" id="rOk" hidden>
-                    <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-                    <p class="tit-script" id="rOkTit">¡Nos vemos en la boda!</p>
-                    <p id="rOkTxt"></p>
-                    <button class="btn" type="button" id="rCambiar">Cambiar mi respuesta</button>
+                    <h3 class="event-title">Fiesta de XV Años</h3>
+                    <div class="event-details">
+                        <h4>Día</h4>
+                        <p>Domingo 21 de Febrero, 2027</p>
+                        <p class="event-punctuality">7:00 PM</p>
+                    </div>
+                    <div class="event-details">
+                        <h4>Lugar</h4>
+                        <p>Salón Privilege</p>
+                        <p class="event-address">San Vicente de Paúl #111, Santo Domingo Este</p>
+                    </div>
+                    <button class="btn-wedding" onclick="openLocation('reception')">¿Cómo llegar?</button>
                 </div>
-            </section>
+            </div>
+        </section>
+
+        <!-- Photo Gallery -->
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <section class="gallery-section" data-butterflies="3">
+            <div class="gallery-container">
+                <h2 class="section-title">Retratos de mis 15 Años</h2>
+                <p class="section-subtitle">Cada foto guarda un pedacito de esta historia que hoy florece</p>
+                
+                <div class="camera-icon modern-icon">
+                    <svg width="70" height="70" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="6" y="18" width="52" height="36" rx="6" fill="#A95F73"/>
+                        <rect x="24" y="10" width="16" height="10" rx="2" fill="#A95F73"/>
+                        <circle cx="32" cy="36" r="11" fill="#FFF9F2"/>
+                        <circle cx="32" cy="36" r="6" fill="#A95F73"/>
+                        <circle cx="48" cy="26" r="2.5" fill="#FFF9F2"/>
+                    </svg>
+                </div>
+                <!-- Carrusel -->
+                <div class="carousel-container">
+                  <button class="carousel-btn carousel-prev" id="prevBtn" aria-label="Foto anterior">‹</button>
+                  <div class="carousel-track-container">
+                    <div class="carousel-track" id="carouselTrack">
+                      <div class="carousel-item">
+                        <img class="framed-photo" src="foto1.jpg" alt="Foto 1 de los XV años">
+                      </div>
+                      <div class="carousel-item">
+                        <img class="framed-photo" src="foto2.jpg" alt="Foto 2 de los XV años">
+                      </div>
+                      <div class="carousel-item">
+                        <img class="framed-photo" src="foto3.jpg" alt="Foto 3 de los XV años">
+                      </div>
+                      <div class="carousel-item">
+                        <img class="framed-photo" src="foto4.jpg" alt="Foto 4 de los XV años">
+                      </div>
+                      <div class="carousel-item">
+                        <img class="framed-photo" src="foto5.jpg" alt="Foto 5 de los XV años">
+                      </div>
+                    </div>
+                  </div>
+                  <button class="carousel-btn carousel-next" id="nextBtn" aria-label="Foto siguiente">›</button>
+                </div>
+
+                <div class="carousel-counter">
+                  <span id="currentSlide">1</span> / <span id="totalSlides">5</span> fotos
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Party Information -->
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <section class="party-section" data-butterflies="3">
+            <div class="party-container">
+                <h2 class="section-title">Detalles</h2>
+                <p class="section-subtitle">Hagamos juntos una fiesta épica. Aquí algunos detalles a tener en cuenta.</p>
+
+                <div class="party-grid">
+                    <div class="party-card">
+                        <div class="party-icon modern-icon bowtie-icon">
+                            <img src="icono-vestimenta.png" alt="Vestido y traje" class="icon-img">
+                        </div>
+                        <h3>Código de Vestimenta</h3>
+                        <button class="btn-wedding" onclick="showDressCode()">Ver más</button>
+                    </div>
+
+                    <div class="party-card">
+                        <div class="party-icon modern-icon">
+                            <img src="icono-sin-ninos.png" alt="Silueta de un niño con un globo" class="icon-img nino-icon">
+                        </div>
+                        <h3>Celebración sin Niños</h3>
+                        <p>Amamos a los pequeños de la casa, pero con mucho cariño les pedimos que esta celebración sea solo para jóvenes y adultos. ¡Gracias por su comprensión!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gifts -->
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <section class="gifts-section" data-butterflies="2">
+            <div class="gifts-container">
+                <h2 class="section-title">Regalos</h2>
+                <p class="section-subtitle">Si deseas regalarme algo más que tu hermosa presencia.</p>
+                
+                <div class="gift-icon modern-icon">
+                    <img src="icono-regalo.png" alt="Regalo" class="icon-img">
+                </div>
+
+                <button class="btn-wedding" onclick="showGifts()">Ver datos bancarios</button>
+            </div>
+        </section>
+
+        <!-- RSVP -->
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <section class="rsvp-section" data-butterflies="1">
+            <div class="rsvp-container">
+                <h2 class="section-title">Confirma tu Asistencia</h2>
+                <p class="section-subtitle">Tu respuesta me ayuda a preparar todo para recibirte.<br>Tienes hasta el <strong>15 de febrero</strong></p>
+                
+                <div class="whatsapp-icon modern-icon">
+                    <svg width="80" height="80" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="4" width="32" height="40" rx="3" fill="#A95F73"/>
+                        <path d="M28 4v9a3 3 0 0 0 3 3h9" fill="#3A2A1C"/>
+                        <rect x="14" y="20" width="20" height="2.4" rx="1.2" fill="#fff"/>
+                        <rect x="14" y="26" width="20" height="2.4" rx="1.2" fill="#fff"/>
+                        <rect x="14" y="32" width="13" height="2.4" rx="1.2" fill="#fff"/>
+                        <circle cx="34" cy="34" r="8" fill="#fff"/>
+                        <path d="M30.5 34l2.3 2.3 4.3-4.6" stroke="#A95F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </svg>
+                </div>
+
+                <button class="btn-wedding" onclick="confirmAttendance()">Confirmar</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <footer class="footer" data-butterflies="1">
+            <div class="footer-content">
+                <p>Con cariño,</p>
+                <h3>Elihamny</h3>
+                <p class="footer-date">21 de Febrero, 2027</p>
+            </div>
+        </footer>
         </div>
 
-        <footer class="pie"><p>Yajaira &amp; David</p><p>20 · 03 · 2027</p></footer>
-    </main>
+        <!-- Modal Dress Code -->
+        <div id="dresscodeModal" class="modal-overlay" onclick="closeDressCodeModal(event)">
+            <div class="dresscode-modal" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeDressCodeModal()" aria-label="Cerrar">&times;</button>
+                <h2 class="modal-title-dark">Código de Vestimenta</h2>
+                <p class="modal-text-dark">Con cariño te pedimos evitar estos colores</p>
+                <div class="dresscode-colors no-colores">
+                    <div><span class="color-dot" style="background:#F4A9BC;"></span><small>Rosado</small></div>
+                    <div><span class="color-dot" style="background:#D4AF37;"></span><small>Dorado</small></div>
+                    <div><span class="color-dot" style="background:#F5EBD3;"></span><small>Crema</small></div>
+                </div>
+            </div>
+        </div>
 
-    <script src="boda.js?v=5" defer></script>
-    <script src="efectos.js?v=3" defer></script>
-    <script src="regalo-modal.js?v=10" defer></script>
-    <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer></script>
+        <!-- Modal Regalos: datos bancarios -->
+        <div id="giftsModal" class="modal-overlay" onclick="closeGifts()">
+            <div class="dresscode-modal banco-modal" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeGifts()" aria-label="Cerrar">&times;</button>
+                <h2 class="modal-title-dark">Datos Bancarios</h2>
+                <dl class="banco-datos">
+                    <div><dt>Banco</dt><dd>Banco de Reservas</dd></div>
+                    <div><dt>Tipo de cuenta</dt><dd>Cuenta de ahorro</dd></div>
+                    <div><dt>Titular</dt><dd>Neury Mercedes</dd></div>
+                    <div><dt>Número de cuenta</dt><dd class="banco-num" id="numCuenta">9610008458</dd></div>
+                </dl>
+                <button class="btn-wedding" id="copiarCuenta" onclick="copyAccount()">Copiar número</button>
+            </div>
+        </div>
+
+        <!-- Toast notification -->
+        <div id="toast" class="toast">
+            <div id="toastContent"></div>
+        </div>
+
+        <script>
+        (function() {
+            try {
+                if ('caches' in window) {
+                    caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
+                }
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+                }
+            } catch(e) {}
+        })();
+        </script>
+        <script src="JAVAB.js?v=29" defer></script>
+        <script src="puerta-3d.js?v=1" defer></script>
+        <script src="puerta-intro.js?v=3" defer></script>
 </body>
 </html>
