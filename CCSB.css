@@ -2105,3 +2105,6 @@ html.intro-done .hero-text > .scroll-indicator { animation: hero-entra 1.6s ease
 .banco-datos .banco-num { font-size: 1.55rem; letter-spacing: .06em; user-select: all; -webkit-user-select: all; }
 
 .event-details .event-punctuality { font-family: 'Playfair Display', serif !important; font-style: normal !important; font-size: 1.35rem !important; color: #A95F73 !important; opacity: 1 !important; }
+
+/* Fotos de cuerpo entero: encuadre más abajo para que se vea el vestido */
+.gallery-section .carousel-item .framed-photo:not([src="foto4.jpg"]) { object-position: center 85%; }
