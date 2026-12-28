@@ -472,6 +472,13 @@ function closeDressCodeModal() {
     }
 }
 
+function showGifts() {
+    document.getElementById('giftsModal').style.display = 'flex';
+}
+function closeGifts() {
+    document.getElementById('giftsModal').style.display = 'none';
+}
+
 function confirmAttendance() {
     const nombre = document.querySelector('.hero-text .names').textContent.trim();
     const mensaje = `¡Hola! Confirmo mi asistencia a los XV años de ${nombre} 💖`;
@@ -625,8 +632,7 @@ function setupScrollReveal() {
         { sel: '.carousel-container', cls: '' },
         { sel: '.carousel-counter', cls: '' },
         { sel: '.party-card', cls: '', stagger: 0.2, alt: true },
-        { sel: '.regalo-item', cls: 'reveal-zoom', stagger: 0.15 },
-        { sel: '.rsvp-container > .btn-wedding', cls: '' },
+        { sel: '.gifts-container > .btn-wedding, .rsvp-container > .btn-wedding', cls: '' },
         { sel: '.footer-content > *', cls: '', stagger: 0.15 }
     ];
 
