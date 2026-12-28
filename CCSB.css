@@ -2108,3 +2108,43 @@ html.intro-done .hero-text > .scroll-indicator { animation: hero-entra 1.6s ease
 
 /* Fotos de cuerpo entero: encuadre más abajo para que se vea el vestido */
 .gallery-section .carousel-item .framed-photo:not([src^="foto4.jpg"]) { object-position: center 85%; }
+
+/* Regalos: tarjetas de regalo sugeridas */
+.regalo-lista {
+    order: 2;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+.regalo-item { text-align: center; }
+.regalo-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 14px rgba(107, 74, 82, 0.28));
+}
+.regalo-item p {
+    margin: 0.9rem 0 0;
+    color: #6B4A52;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+.regalo-item strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #93405A;
+}
+@media (max-width: 768px) {
+    .regalo-lista { grid-template-columns: minmax(0, 300px); justify-content: center; gap: 2.2rem; }
+}
+@media (min-width: 769px) {
+    .gifts-section .gifts-container { max-width: 960px !important; width: 100%; }
+    .regalo-lista { gap: 1.5rem; }
+}

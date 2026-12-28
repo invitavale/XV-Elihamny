@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=31">
+    <link rel="stylesheet" href="CCSB.css?v=32">
     <link rel="stylesheet" href="puerta-intro.css?v=3">
     <link rel="preload" as="image" href="puerta.jpg?v=2">
     <script src="https://cdn.lordicon.com/lordicon.js"></script>
@@ -372,11 +372,20 @@
                 <h2 class="section-title">Regalos</h2>
                 <p class="section-subtitle">Si deseas regalarme algo más que tu hermosa presencia.</p>
                 
-                <div class="gift-icon modern-icon">
-                    <img src="icono-regalo.png" alt="Regalo" class="icon-img">
-                </div>
-
-                <button class="btn-wedding" onclick="showGifts()">Ver datos bancarios</button>
+                <ul class="regalo-lista">
+                    <li class="regalo-item">
+                        <img src="regalo-zara.webp" alt="" width="900" height="600" loading="lazy">
+                        <p>Tarjeta de regalo de<strong>ZARA</strong></p>
+                    </li>
+                    <li class="regalo-item">
+                        <img src="regalo-victoria.webp" alt="" width="900" height="600" loading="lazy">
+                        <p>Tarjeta de regalo de<strong>Victoria’s Secret</strong></p>
+                    </li>
+                    <li class="regalo-item">
+                        <img src="regalo-apple.webp" alt="" width="900" height="600" loading="lazy">
+                        <p>Tarjeta de regalo de<strong>iOS / Apple Gift Card</strong></p>
+                    </li>
+                </ul>
             </div>
         </section>
 
@@ -432,21 +441,6 @@
             </div>
         </div>
 
-        <!-- Modal Regalos: datos bancarios -->
-        <div id="giftsModal" class="modal-overlay" onclick="closeGifts()">
-            <div class="dresscode-modal banco-modal" onclick="event.stopPropagation()">
-                <button class="modal-close" onclick="closeGifts()" aria-label="Cerrar">&times;</button>
-                <h2 class="modal-title-dark">Datos Bancarios</h2>
-                <dl class="banco-datos">
-                    <div><dt>Banco</dt><dd>Banco de Reservas</dd></div>
-                    <div><dt>Tipo de cuenta</dt><dd>Cuenta de ahorro</dd></div>
-                    <div><dt>Titular</dt><dd>Neury Mercedes</dd></div>
-                    <div><dt>Número de cuenta</dt><dd class="banco-num" id="numCuenta">9610008458</dd></div>
-                </dl>
-                <button class="btn-wedding" id="copiarCuenta" onclick="copyAccount()">Copiar número</button>
-            </div>
-        </div>
-
         <!-- Toast notification -->
         <div id="toast" class="toast">
             <div id="toastContent"></div>
@@ -464,7 +458,7 @@
             } catch(e) {}
         })();
         </script>
-        <script src="JAVAB.js?v=29" defer></script>
+        <script src="JAVAB.js?v=30" defer></script>
         <script src="puerta-3d.js?v=1" defer></script>
         <script src="puerta-intro.js?v=3" defer></script>
 </body>

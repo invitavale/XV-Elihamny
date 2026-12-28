@@ -472,27 +472,6 @@ function closeDressCodeModal() {
     }
 }
 
-function showGifts() {
-    document.getElementById('giftsModal').style.display = 'flex';
-}
-function closeGifts() {
-    document.getElementById('giftsModal').style.display = 'none';
-}
-async function copyAccount() {
-    const btn = document.getElementById('copiarCuenta');
-    const num = document.getElementById('numCuenta');
-    let ok = false;
-    try { await navigator.clipboard.writeText(num.textContent.trim()); ok = true; }
-    catch (e) {
-        // sin permiso para copiar: se deja el número seleccionado
-        const r = document.createRange(); r.selectNodeContents(num);
-        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-        try { ok = document.execCommand('copy'); } catch (e2) {}
-    }
-    btn.textContent = ok ? '¡Número copiado!' : 'Mantén presionado el número para copiar';
-    setTimeout(() => { btn.textContent = 'Copiar número'; }, 2500);
-}
-
 function confirmAttendance() {
     const nombre = document.querySelector('.hero-text .names').textContent.trim();
     const mensaje = `¡Hola! Confirmo mi asistencia a los XV años de ${nombre} 💖`;
@@ -646,7 +625,8 @@ function setupScrollReveal() {
         { sel: '.carousel-container', cls: '' },
         { sel: '.carousel-counter', cls: '' },
         { sel: '.party-card', cls: '', stagger: 0.2, alt: true },
-        { sel: '.gifts-container > .btn-wedding, .rsvp-container > .btn-wedding', cls: '' },
+        { sel: '.regalo-item', cls: 'reveal-zoom', stagger: 0.15 },
+        { sel: '.rsvp-container > .btn-wedding', cls: '' },
         { sel: '.footer-content > *', cls: '', stagger: 0.15 }
     ];
 
