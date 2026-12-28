@@ -495,9 +495,7 @@ async function copyAccount() {
 }
 
 function confirmAttendance() {
-    const nombre = document.querySelector('.hero-text .names').textContent.trim();
-    const mensaje = `¡Hola! Confirmo mi asistencia a los XV años de ${nombre} 💖`;
-    window.open('https://wa.me/18093251771?text=' + encodeURIComponent(mensaje), '_blank');
+    window.open('https://docs.google.com/forms/d/e/1FAIpQLSc35kNgyehLMEGF3hE9n1OVucvlvuzqzN_9YsddUFU86HjvyA/viewform', '_blank');
 }
 
 // Sistema de Toast
