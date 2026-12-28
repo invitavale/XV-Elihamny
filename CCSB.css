@@ -2127,9 +2127,6 @@ html.intro-done .hero-text > .scroll-indicator { animation: hero-entra 1.6s ease
     list-style: none;
     margin: 0.5rem 0 0;
     padding: 0.5rem 0;
-    min-height: 0;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
@@ -2154,6 +2151,29 @@ html.intro-done .hero-text > .scroll-indicator { animation: hero-entra 1.6s ease
     font-weight: 600;
     color: #93405A;
 }
+.regalo-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.regalo-banco-titulo {
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(169, 95, 115, 0.35);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #A95F73;
+}
+.regalo-modal .banco-datos { max-width: 380px; margin: 0.4rem auto 0.8rem; }
+.regalo-modal .banco-datos > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.45rem 0; }
+.regalo-modal .banco-datos dd { margin: 0; font-size: 1rem; text-align: right; }
+.regalo-modal .banco-datos .banco-num { font-size: 1.3rem; }
+.regalo-modal .banco-datos dt { color: #6B4A52; }
+.regalo-modal .banco-datos dd { color: #93405A; }
 @media (max-width: 768px) {
-    .regalo-lista { grid-template-columns: minmax(0, 210px); justify-content: center; gap: 0.9rem; }
+    /* En el teléfono: tarjeta a la izquierda y nombre a la derecha */
+    .regalo-lista { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+    .regalo-item { display: grid; grid-template-columns: 135px minmax(0, 1fr); align-items: center; gap: 0.8rem; text-align: left; }
+    .regalo-item p { margin: 0; }
 }
